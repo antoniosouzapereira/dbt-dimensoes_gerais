@@ -1,0 +1,108 @@
+version: 2
+
+seeds:
+    - name: dim_municipios_ap
+      config:
+          #
+          alias: dim_municipios_ap
+          indexes:
+              - columns: ["codigo_ibge_6_dig"]
+              - columns: ["nome_municipio_simplificado"]
+      description: "Dimensão contendo os 16 municípios do estado do Amapá."
+      columns:
+          - name: codigo_ibge_7_dig
+            description: "Chave Primária. Código IBGE oficial com dígito verificador."
+            tests:
+                - unique
+                - not_null
+          - name: codigo_ibge_6_dig
+            description: "Padrão sem dígito verificador."
+            tests:
+                - not_null
+          - name: codigo_uf
+            tests:
+                - not_null
+          - name: nome_municipio_simplificado
+            tests:
+                - not_null
+          - name: nome_municipio_completo
+            tests:
+                - not_null
+
+    - name: dim_estados
+      config:
+          #
+          alias: dim_estados
+          indexes:
+              - columns: ["uf"]
+              - columns: ["nome_estado_simplificado"]
+              - columns: ["codigo_regiao"]
+      description: "Dimensão contendo os 26 estados brasileiros e o Distrito Federal."
+      columns:
+          - name: codigo_uf
+            description: "Chave Primária. Código IBGE oficial da Unidade Federativa."
+            tests:
+                - unique
+                - not_null
+          - name: uf
+            description: "Sigla da Unidade Federativa."
+            tests:
+                - unique
+                - not_null
+          - name: nome_estado_simplificado
+            tests:
+                - not_null
+          - name: nome_estado_completo
+            tests:
+                - not_null
+          - name: codigo_regiao
+            description: "Código da Região IBGE: 1=Norte, 2=Nordeste, 3=Sudeste, 4=Sul, 5=Centro-Oeste"
+            tests:
+                - not_null
+
+    - name: dim_regioes
+      config:
+          #
+          alias: dim_regioes
+          indexes:
+              - columns: ["nome_regiao_simplificado"]
+      description: "Dimensão contendo as 5 regiões geográficas do Brasil."
+      columns:
+          - name: codigo_regiao
+            description: "Chave Primária. Código IBGE oficial da Região Geográfica."
+            tests:
+                - unique
+                - not_null
+          - name: nome_regiao_simplificado
+            tests:
+                - not_null
+          - name: nome_regiao_completo
+            tests:
+                - not_null
+
+    - name: dim_entidades_ap
+      config:
+          alias: dim_entidades_ap
+          column_types:
+              cnpj_entidade: varchar(14)
+              cod_ibge_7_dig_municipio: varchar(7)
+      description: "Dimensão contendo as entidades públicas municipais e estaduais do Amapá."
+      columns:
+          - name: cnpj_entidade
+            description: "CNPJ da entidade pública (armazenado como texto para preservar zeros à esquerda)."
+            tests:
+                - unique
+                - not_null
+
+          - name: cod_ibge_7_dig_municipio
+            description: "Código IBGE do município com dígito verificador."
+            tests:
+                - not_null
+
+          - name: nome_empresarial_entidade
+            description: "Nome empresarial oficial da entidade."
+            tests:
+                - not_null
+
+          - name: nome_fantasia_entidade
+            description: "Nome fantasia ou denominação administrativa da entidade."

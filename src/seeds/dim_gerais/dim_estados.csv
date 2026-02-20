@@ -1,0 +1,28 @@
+codigo_uf,uf,nome_estado_simplificado,nome_estado_completo,codigo_regiao
+11,RO,Rondônia,Estado de Rondônia,1
+12,AC,Acre,Estado do Acre,1
+13,AM,Amazonas,Estado do Amazonas,1
+14,RR,Roraima,Estado de Roraima,1
+15,PA,Pará,Estado do Pará,1
+16,AP,Amapá,Estado do Amapá,1
+17,TO,Tocantins,Estado de Tocantins,1
+21,MA,Maranhão,Estado do Maranhão,2
+22,PI,Piauí,Estado do Piauí,2
+23,CE,Ceará,Estado do Ceará,2
+24,RN,Rio Grande do Norte,Estado do Rio Grande do Norte,2
+25,PB,Paraíba,Estado da Paraíba,2
+26,PE,Pernambuco,Estado de Pernambuco,2
+27,AL,Alagoas,Estado de Alagoas,2
+28,SE,Sergipe,Estado de Sergipe,2
+29,BA,Bahia,Estado da Bahia,2
+31,MG,Minas Gerais,Estado de Minas Gerais,3
+32,ES,Espírito Santo,Estado do Espírito Santo,3
+33,RJ,Rio de Janeiro,Estado do Rio de Janeiro,3
+35,SP,São Paulo,Estado de São Paulo,3
+41,PR,Paraná,Estado do Paraná,4
+42,SC,Santa Catarina,Estado de Santa Catarina,4
+43,RS,Rio Grande do Sul,Estado do Rio Grande do Sul,4
+50,MS,Mato Grosso do Sul,Estado de Mato Grosso do Sul,5
+51,MT,Mato Grosso,Estado de Mato Grosso,5
+52,GO,Goiás,Estado de Goiás,5
+53,DF,Distrito Federal,Distrito Federal,5
